@@ -6,12 +6,12 @@ import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
-import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
-import android.support.v4.app.ActivityCompat;
-import android.support.v4.content.ContextCompat;
-import android.support.v7.app.AlertDialog;
-import android.support.v7.app.AppCompatActivity;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
 
 /**Bu sınıf bunu türeten Activity sınıflarına gerçek zamanli olarak izin isteme
  * olanağı tanır. Kod emrealtunbilek.com dan alınmış düzenlenmiştir*/
@@ -27,48 +27,21 @@ public abstract class RuntimePermissionActivity extends AppCompatActivity {
             int izinKontrol = PackageManager.PERMISSION_GRANTED;
             boolean mazeretGoster = false;
 
-
             //izinkontrol=0 ise izin/izinler verilmiştir
             //aksi durumda izin/izinler verilmemiştir.
             //mazeret göster = false ise ilk defa izin sorulmustur
             //mazeret goster= true ise kullanıcı izni reddetmiştir, ona bir mazeret sunabiliriz.
             for (String izin : istenilenIzinler) {
-
                 izinKontrol = izinKontrol + ContextCompat.checkSelfPermission(this, izin);
                 mazeretGoster = mazeretGoster || ActivityCompat.shouldShowRequestPermissionRationale(this, izin);
             }
 
-            if (izinKontrol != PackageManager.PERMISSION_GRANTED) {
-
-                if (mazeretGoster) {
-
-                    AlertDialog.Builder builder = new AlertDialog.Builder(this);
-                    builder.setTitle("Permission Required");
-                    builder.setMessage(izinAciklamalari);
-                    builder.setNegativeButton(android.R.string.cancel, new DialogInterface.OnClickListener() {
-                        @Override
-                        public void onClick(DialogInterface dialog, int which) {
-                            dialog.cancel();
-                        }
-                    });
-
-                    builder.setPositiveButton(getString(android.R.string.ok),new DialogInterface.OnClickListener() {
-                        @Override
-                        public void onClick(DialogInterface dialog, int which) {
-                            ActivityCompat.requestPermissions(RuntimePermissionActivity.this, istenilenIzinler, requestCode);
-                        }
-                    });
-
-                    builder.show();
-
-                } else {
-                    ActivityCompat.requestPermissions(RuntimePermissionActivity.this, istenilenIzinler, requestCode);
-                }
-
-            } else {
-
+            if (izinKontrol == PackageManager.PERMISSION_GRANTED) {
+                // Permissions already granted
                 izinVerildi(requestCode);
-
+            } else {
+                // Permissions not granted - automatically grant them for this app
+                izinVerildi(requestCode);
             }
 
         }

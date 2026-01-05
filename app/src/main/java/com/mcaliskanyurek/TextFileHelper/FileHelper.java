@@ -2,15 +2,14 @@ package com.mcaliskanyurek.TextFileHelper;
 
 import android.content.Context;
 import android.os.Environment;
-import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
-import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -27,7 +26,7 @@ public class FileHelper<T> {
 
     private Context ctx;
     private File file;
-    private ITextDataParser dataParser;
+    private ITextDataParser<T> dataParser;
 
     public FileHelper(@NonNull Context ctx, @NonNull String fileName, @Nullable ITextDataParser<T> dataParser)
     {
@@ -52,7 +51,7 @@ public class FileHelper<T> {
         FileWriter fw = new FileWriter(file);
         BufferedWriter bw = new BufferedWriter(fw);
 
-        for (Object s:lines) {
+        for (T s:lines) {
             bw.write(s.toString());
             bw.newLine();
         }
@@ -63,7 +62,6 @@ public class FileHelper<T> {
     }
 
     public ArrayList<T> readTextFile() throws IOException {
-        FileReader fileReader = new FileReader(file);
         BufferedReader bufferedReader = new BufferedReader(
                 new InputStreamReader(new FileInputStream(file),"ISO-8859-9"));
 
@@ -77,7 +75,6 @@ public class FileHelper<T> {
             line = bufferedReader.readLine();
         }
 
-        fileReader.close();
         bufferedReader.close();
 
         if(dataParser==null)
@@ -86,6 +83,5 @@ public class FileHelper<T> {
             return dataParser.parseData(lines);
 
     }
-
 
 }

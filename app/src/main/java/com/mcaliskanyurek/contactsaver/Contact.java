@@ -18,6 +18,14 @@ public final class Contact {
         return Name;
     }
 
+    public void setName(String name) {
+        this.Name = name;
+    }
+
+    public void setNumber(String number) {
+        this.Number = number;
+    }
+
     @Override
     public String toString() {
         return Name+":"+Number;

@@ -3,6 +3,10 @@
 
     <string name="btn_open_file">Open File</string>
     <string name="btn_save_contacts">Save Contacts</string>
+    <string name="btn_add_contact">Add Contact</string>
+
+    <string name="label_name">Name</string>
+    <string name="label_phone">Phone</string>
 
     <string name="info_save_canceled">Save Canceled</string>
     <string name="info_save_success">Save Successful</string>
